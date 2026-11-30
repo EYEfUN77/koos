@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>한국안광학회 회원누리</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #fff; }
+  iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+</style>
+</head>
+<body>
+<iframe id="nuri" title="한국안광학회 회원누리" allow="clipboard-write"></iframe>
+<script>
+(function () {
+  // 회원누리 화면(구글 Apps Script)을 이 주소 안에 띄운다. 개인정보는 이 페이지에 저장되지 않는다.
+  var APP = 'https://script.google.com/macros/s/AKfycbxTlYVaIEhRF6vg7CJZ1wM2fhfmwhDBJoYAKSE_62eAzhf1suxusobnZ4yyYOegsxWRPw/exec';
+  var q = new URLSearchParams(location.search);
+  var extra = '';
+  var invite = q.get('invite') || '';
+  if (/^[A-Za-z0-9_-]{20,64}$/.test(invite)) extra = '?invite=' + invite;
+  else if (q.has('admin')) extra = '?admin';
+  document.getElementById('nuri').src = APP + extra;
+  // 초대 링크의 일회용 코드는 주소창에서 지운다(화면에는 이미 전달됨)
+  if (invite && window.history && history.replaceState) history.replaceState(null, '', location.pathname);
+})();
+</script>
+</body>
+</html>
