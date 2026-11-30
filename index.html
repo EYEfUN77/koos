@@ -19,13 +19,15 @@
   var APP = 'https://script.google.com/macros/s/AKfycbxTlYVaIEhRF6vg7CJZ1wM2fhfmwhDBJoYAKSE_62eAzhf1suxusobnZ4yyYOegsxWRPw/exec';
   var q = new URLSearchParams(location.search);
   var extra = '';
-  var invite = q.get('invite') || '', sign = q.get('sign') || '';
-  if (/^[A-Za-z0-9_-]{20,64}$/.test(sign)) extra = '?sign=' + sign;
+  var invite = q.get('invite') || '', sign = q.get('sign') || '', go = q.get('go') || '';
+  var ok = function (v) { return /^[A-Za-z0-9_-]{20,64}$/.test(v); };
+  if (ok(go)) extra = '?go=' + go;
+  else if (ok(sign)) extra = '?sign=' + sign;
   else if (/^[A-Za-z0-9_-]{20,64}$/.test(invite)) extra = '?invite=' + invite;
   else if (q.has('admin')) extra = '?admin';
   document.getElementById('nuri').src = APP + extra;
-  // 초대·서명 링크의 일회용 코드는 주소창에서 지운다(화면에는 이미 전달됨)
-  if ((invite || sign) && window.history && history.replaceState) history.replaceState(null, '', location.pathname);
+  // 초대·서명·이어하기 링크의 일회용 코드는 주소창에서 지운다(화면에는 이미 전달됨)
+  if ((invite || sign || go) && window.history && history.replaceState) history.replaceState(null, '', location.pathname);
 })();
 </script>
 </body>
